@@ -1,0 +1,12 @@
+en:
+  site_settings:
+    group_flair_auto_assign_enabled: "Enable Group Flair Auto-Assign plugin"
+    group_flair_auto_assign_groups: "Groups that should automatically set primary group (pipe-separated list)"
+    group_flair_auto_assign_override_existing: "Override existing primary group when user is added to configured groups"
+    group_flair_auto_assign_remove_on_leave: "Remove primary group when user leaves the configured group"
+  
+  group_flair_auto_assign:
+    bulk_assign_success: "Successfully processed %{count} users and assigned primary groups"
+    bulk_assign_error: "An error occurred during bulk assignment: %{error}"
+    no_users_processed: "No users found in the configured groups"
+    invalid_groups: "Some configured groups do not exist: %{groups}"

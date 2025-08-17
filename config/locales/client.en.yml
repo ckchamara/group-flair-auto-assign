@@ -1,0 +1,28 @@
+en:
+  js:
+    group_flair_auto_assign:
+      title: "Group Flair Auto-Assign"
+      description: "Automatically sets the primary group for users when they are added to specific groups. Configure which groups should trigger this behavior and manage bulk assignments."
+      
+      plugin_enabled: "Plugin Status"
+      plugin_enabled_description: "The plugin must be enabled in site settings to function. When disabled, no automatic assignments will occur."
+      
+      configured_groups: "Configured Groups"
+      configured_groups_description: "These groups will automatically set themselves as the primary group when users are added to them."
+      no_groups_configured: "No groups are currently configured. Update the site settings to add groups."
+      group_not_found: "Group does not exist"
+      
+      bulk_assignment: "Bulk Assignment"
+      bulk_assignment_description: "Process all existing members of configured groups and set their primary groups accordingly."
+      assign_primary_group_to_all: "Assign Primary Group to All Members"
+      bulk_assigning: "Processing..."
+      
+      change_settings: "Change Settings"
+      users_processed: 
+        one: "%{count} user processed"
+        other: "%{count} users processed"
+      
+      errors:
+        plugin_disabled: "The Group Flair Auto-Assign plugin is currently disabled."
+        bulk_assign_failed: "Bulk assignment failed. Please check the logs for details."
+        invalid_configuration: "Invalid plugin configuration. Please check your settings."

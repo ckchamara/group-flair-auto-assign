@@ -1,0 +1,94 @@
+{{#admin-page-header}}
+  <h2>{{i18n "group_flair_auto_assign.title"}}</h2>
+  <p>{{i18n "group_flair_auto_assign.description"}}</p>
+{{/admin-page-header}}
+
+<div class="group-flair-auto-assign-admin">
+  <div class="admin-container">
+    
+    {{#if model.loading}}
+      <div class="spinner-container">
+        <div class="spinner"></div>
+      </div>
+    {{else}}
+      
+      <div class="admin-controls">
+        <div class="control-group">
+          <label>{{i18n "group_flair_auto_assign.plugin_enabled"}}</label>
+          <p class="setting-description">{{i18n "group_flair_auto_assign.plugin_enabled_description"}}</p>
+          <div class="setting-value">
+            {{#if siteSettings.group_flair_auto_assign_enabled}}
+              <span class="enabled">{{i18n "admin.site_settings.enabled"}}</span>
+            {{else}}
+              <span class="disabled">{{i18n "admin.site_settings.disabled"}}</span>
+            {{/if}}
+            <a href="/admin/site_settings/category/plugins?filter=group_flair_auto_assign" class="btn btn-small">
+              {{i18n "group_flair_auto_assign.change_settings"}}
+            </a>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>{{i18n "group_flair_auto_assign.configured_groups"}}</label>
+          <p class="setting-description">{{i18n "group_flair_auto_assign.configured_groups_description"}}</p>
+          <div class="setting-value">
+            {{#if configuredGroups}}
+              <ul class="group-list">
+                {{#each configuredGroups as |group|}}
+                  <li class="group-item">
+                    {{#if group.exists}}
+                      <span class="group-name valid">{{group.name}}</span>
+                      <span class="group-member-count">({{group.user_count}} {{i18n "groups.members.title"}})</span>
+                    {{else}}
+                      <span class="group-name invalid">{{group.name}}</span>
+                      <span class="error-text">{{i18n "group_flair_auto_assign.group_not_found"}}</span>
+                    {{/if}}
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <span class="no-groups">{{i18n "group_flair_auto_assign.no_groups_configured"}}</span>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>{{i18n "group_flair_auto_assign.bulk_assignment"}}</label>
+          <p class="setting-description">{{i18n "group_flair_auto_assign.bulk_assignment_description"}}</p>
+          <div class="setting-value">
+            {{#if bulkAssignInProgress}}
+              <DButton 
+                @class="btn-primary"
+                @disabled={{true}}
+                @icon="spinner"
+                @label="group_flair_auto_assign.bulk_assigning"
+              />
+            {{else}}
+              <DButton 
+                @class="btn-primary"
+                @action={{action "performBulkAssign"}}
+                @icon="users"
+                @label="group_flair_auto_assign.assign_primary_group_to_all"
+                @disabled={{not siteSettings.group_flair_auto_assign_enabled}}
+              />
+            {{/if}}
+          </div>
+        </div>
+
+        {{#if lastBulkAssignResult}}
+          <div class="control-group">
+            <div class="alert {{if lastBulkAssignResult.success 'alert-success' 'alert-error'}}">
+              {{lastBulkAssignResult.message}}
+              {{#if lastBulkAssignResult.processed_count}}
+                <br>
+                <small>{{i18n "group_flair_auto_assign.users_processed" count=lastBulkAssignResult.processed_count}}</small>
+              {{/if}}
+            </div>
+          </div>
+        {{/if}}
+
+      </div>
+      
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,15 @@
+plugins:
+  group_flair_auto_assign_enabled:
+    default: false
+    client: true
+  group_flair_auto_assign_groups:
+    default: "unverified_users|verified_students|premium_members"
+    client: true
+    type: list
+    list_type: simple
+  group_flair_auto_assign_override_existing:
+    default: false
+    client: true
+  group_flair_auto_assign_remove_on_leave:
+    default: true
+    client: true
