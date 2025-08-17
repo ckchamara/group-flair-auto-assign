@@ -9,8 +9,8 @@ export default class AdminPluginsGroupFlairAutoAssignController extends Controll
   @tracked lastBulkAssignResult = null;
   @tracked configuredGroups = [];
 
-  init() {
-    super.init(...arguments);
+  constructor() {
+    super(...arguments);
     this.loadConfiguredGroups();
   }
 
@@ -22,16 +22,11 @@ export default class AdminPluginsGroupFlairAutoAssignController extends Controll
 
     // Fetch group information
     if (groupNames.length > 0) {
-      ajax('/groups.json', {
-        data: { 
-          filter: groupNames.join(','),
-          include_everyone: false
-        }
-      }).then(result => {
-        const existingGroups = result.groups || [];
-        
+      ajax('/groups.json').then(result => {
+        const allGroups = result.groups || [];
+
         this.configuredGroups = groupNames.map(name => {
-          const group = existingGroups.find(g => g.name === name);
+          const group = allGroups.find(g => g.name === name);
           return {
             name: name,
             exists: !!group,

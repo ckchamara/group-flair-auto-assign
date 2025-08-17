@@ -73,6 +73,36 @@ The plugin uses Discourse's event system to listen for group membership changes:
 
 When these events occur for configured groups, the plugin automatically manages the user's primary group setting.
 
+## Troubleshooting
+
+### Button Not Appearing
+
+If the "Assign Primary Group to All Members" button is not visible:
+
+1. Ensure the plugin is enabled in **Admin > Settings > Plugins**
+2. Check that `group_flair_auto_assign_enabled` is set to `true`
+3. Verify that you have configured at least one group in `group_flair_auto_assign_groups`
+4. Make sure you're accessing the admin interface at `/admin/plugins/group-flair-auto-assign`
+5. Clear your browser cache and restart Discourse if needed
+
+### Button Not Working
+
+If the button appears but doesn't work:
+
+1. Check the browser console for JavaScript errors
+2. Verify the configured groups exist in your Discourse instance
+3. Check the Discourse logs for any server-side errors
+4. Ensure you have admin privileges
+
+### Groups Not Found
+
+If you see "Group does not exist" errors:
+
+1. Verify the group names are spelled correctly in the settings
+2. Ensure the groups exist in **Admin > Groups**
+3. Use exact group names (case-sensitive)
+4. Separate multiple group names with the pipe character `|`
+
 ## Requirements
 
 - Discourse 2.7.0 or higher

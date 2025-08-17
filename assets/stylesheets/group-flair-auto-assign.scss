@@ -1,4 +1,18 @@
 .group-flair-auto-assign-admin {
+  .admin-header {
+    margin-bottom: 30px;
+
+    h2 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    p {
+      color: var(--primary-medium);
+      margin-bottom: 0;
+    }
+  }
+
   .admin-container {
     max-width: 800px;
     margin: 0 auto;
@@ -135,5 +149,27 @@
       opacity: 0.6;
       cursor: not-allowed;
     }
+
+    &.btn-primary {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: bold;
+      padding: 10px 20px;
+
+      &:hover:not(:disabled) {
+        background-color: var(--tertiary-hover);
+        border-color: var(--tertiary-hover);
+      }
+    }
+  }
+
+  .fa-spin {
+    animation: fa-spin 1s infinite linear;
+  }
+
+  @keyframes fa-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 }
